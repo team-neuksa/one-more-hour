@@ -11,9 +11,7 @@
  "source": {
   "state": "EXAMPLE",
   "example": true,
-  "week": null,
-  "answers": 0,
-  "lastTrainAnswers": 0
+  "finding": null
  },
  "baseline": "example-gangnam-1",
  "choices": [

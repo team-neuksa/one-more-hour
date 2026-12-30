@@ -50,7 +50,7 @@ public class CatalogService {
 		try {
 			Catalog catalog = source.load();
 			current = new Snapshot(State.READY, null, catalog);
-			log.info("GenRank 식당 {}곳을 씁니다. 측정 주 {}", catalog.restaurants().size(), catalog.week());
+			log.info("GenRank 식당 {}곳을 씁니다. 측정 주 {}", catalog.restaurants().size(), catalog.finding().week());
 		}
 		catch (RuntimeException ex) {
 			log.error("GenRank 식당을 준비하지 못했습니다. {}", ex.getMessage());

@@ -62,8 +62,7 @@ class Planner {
 				.thenComparingInt(c -> c.restaurant().aiRank()))
 			.toList();
 		return new Plan(day.name(), day.label(), buffer, destinations,
-				new Plan.Source(snapshot.state().name(), catalog.example(), catalog.week(), catalog.answers(),
-						catalog.lastTrainAnswers()),
+				new Plan.Source(snapshot.state().name(), catalog.example(), catalog.finding()),
 				baseline == null ? null : baseline.restaurant().id(), sorted);
 	}
 

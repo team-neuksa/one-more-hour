@@ -1,0 +1,16 @@
+{
+  "week": "2026-12-27",
+  "answers": 84,
+  "lastTrain": 0,
+  "hours": null,
+  "questions": [
+    {
+      "text": "강남 맛집 추천해 줘",
+      "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-gangnam"
+    },
+    {
+      "text": "성수 맛집 추천해 줘",
+      "url": "https://www.genrank.com/ko-kr/q/places-dining--seoul-seongdong"
+    }
+  ]
+}

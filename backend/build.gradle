@@ -28,3 +28,10 @@ dependencies {
 test {
 	useJUnitPlatform()
 }
+
+// 한글 Windows의 콘솔은 UTF-8이 아니어서 로그의 한글이 깨진다. 콘솔이 쓰는 문자표로 맞춘다.
+if (System.getProperty('os.name').startsWith('Windows')) {
+	tasks.named('bootRun') {
+		systemProperty 'logging.charset.console', System.getProperty('native.encoding')
+	}
+}

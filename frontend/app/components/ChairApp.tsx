@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   DEFAULT_FRIENDS,
+  type Finding,
   type Meeting,
   type Plan,
   PlanError,
@@ -18,6 +19,7 @@ import {
   toHash,
 } from "../lib/plan";
 import { togetherLine } from "../lib/share";
+import { LastTrainFinding, findingLine } from "./LastTrainFinding";
 import { Members } from "./Members";
 import { Restaurants } from "./Restaurants";
 import { Send } from "./Send";
@@ -35,7 +37,7 @@ const FIRST: Meeting = {
 
 const RETRY_MS = 8000;
 
-export function ChairApp({ sample }: { sample: Plan }) {
+export function ChairApp({ sample, savedFinding }: { sample: Plan; savedFinding: Finding }) {
   const [meeting, setMeeting] = useState(FIRST);
   // 화면에 보이는 결과와 그 결과를 계산한 모임. 입력을 고치는 동안에도 짝이 맞게 함께 둔다.
   const [shown, setShown] = useState({ plan: sample, meeting: FIRST });
@@ -97,6 +99,9 @@ export function ChairApp({ sample }: { sample: Plan }) {
   }, [meeting, started]);
 
   const { plan } = shown;
+  const finding = plan.source.finding ?? savedFinding;
+  // 막차를 말하는 답이 늘면 "그래서"가 말이 되지 않는다.
+  const rare = finding.lastTrain * 10 <= finding.answers;
   const current = complete && !error && !loading;
   // 이름, 날짜, 고른 식당은 다시 계산하지 않아도 되므로 바로 보여 준다.
   const view: Meeting = {
@@ -130,7 +135,8 @@ export function ChairApp({ sample }: { sample: Plan }) {
       <header className="hero">
         <div className="in">
           <p className="brand">막차 의자</p>
-          <h1>어느 식당에 가야 {countWord(view.friends.length)}이 제일 오래 놀까?</h1>
+          <h1>어느 식당에 가야 우리가 제일 오래 놀까?</h1>
+          <p className="finding">{findingLine(finding)}. {rare && "그래서 "}막차 시간으로 비교합니다.</p>
           <a className="jump" href="#members" onClick={(e) => {
             e.preventDefault();
             document.getElementById("members")?.scrollIntoView({ behavior: "smooth" });
@@ -200,6 +206,7 @@ export function ChairApp({ sample }: { sample: Plan }) {
           onRetry={() => setAttempt((n) => n + 1)}
         />
         <Restaurants plan={plan} meeting={view} choice={choice} onPick={pick} />
+        <LastTrainFinding finding={finding} saved={!plan.source.finding} />
         <Send meeting={view} choice={choice} ready={current} />
         <section className="in small">
           <h2>계산 방법</h2>

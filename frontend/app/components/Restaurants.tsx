@@ -108,9 +108,9 @@ export function Restaurants({ plan, meeting, choice, onPick }: {
       )}
       {!source.example && (
         <p className="hint">
-          동네마다 AI가 많이 추천한 식당을 모아 시간만 비교했습니다. AI 답변 {source.answers}개 중 막차나 귀가를 말한 답은{" "}
-          {source.lastTrainAnswers}개였습니다. 데이터 출처 <a href="https://www.genrank.com/ko-kr">GenRank.com</a>
-          {source.week && `, ${source.week} 주 측정`}
+          동네마다 AI가 많이 추천한 식당을 모아 시간만 비교했습니다. 데이터 출처{" "}
+          <a href="https://www.genrank.com/ko-kr">GenRank.com</a>
+          {source.finding && `, ${source.finding.week} 주 측정`}
         </p>
       )}
     </section>

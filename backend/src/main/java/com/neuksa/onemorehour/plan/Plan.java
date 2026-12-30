@@ -2,6 +2,7 @@ package com.neuksa.onemorehour.plan;
 
 import java.util.List;
 
+import com.neuksa.onemorehour.restaurant.Finding;
 import com.neuksa.onemorehour.restaurant.Restaurant;
 
 /**
@@ -12,7 +13,7 @@ import com.neuksa.onemorehour.restaurant.Restaurant;
 public record Plan(String day, String dayLabel, int buffer, List<String> destinations, Source source, String baseline,
 		List<Choice> choices) {
 
-	public record Source(String state, boolean example, String week, int answers, int lastTrainAnswers) {
+	public record Source(String state, boolean example, Finding finding) {
 	}
 
 	/**

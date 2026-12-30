@@ -479,3 +479,32 @@ footer {
     gap: 6px;
   }
 }
+
+/* 막차를 말한 답 */
+.finding {
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.lead {
+  margin-top: 10px;
+}
+
+details {
+  margin-top: 8px;
+}
+
+summary {
+  min-height: 44px;
+  align-content: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+details ul {
+  padding-left: 20px;
+}
+
+details li {
+  padding-block: 6px;
+}

@@ -17,7 +17,7 @@ final class ExampleCatalog {
 				126.9190);
 		add(list, Area.SEONGSU, 37.5405, 127.0561, 37.5437, 127.0581, 37.5421, 127.0520, 37.5461, 127.0542, 37.5448,
 				127.0572);
-		return new Catalog(true, null, 0, 0, List.copyOf(list));
+		return new Catalog(true, null, List.copyOf(list));
 	}
 
 	private static void add(List<Restaurant> list, Area area, double... points) {

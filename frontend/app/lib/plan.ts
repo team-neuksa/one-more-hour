@@ -32,6 +32,16 @@ export type Choice = {
   members: MemberTime[];
 };
 
+/** 식당을 추천한 AI 답변이 막차를 말하는지 센 결과. 서버가 받아 온 답변에서 센다. */
+export type Finding = {
+  week: string;
+  answers: number;
+  lastTrain: number;
+  /** 저장해 둔 값에는 없다. */
+  hours: number | null;
+  questions: { text: string; url: string }[];
+};
+
 export type Plan = {
   day: "DAY" | "SAT" | "END";
   dayLabel: string;
@@ -40,9 +50,7 @@ export type Plan = {
   source: {
     state: "EXAMPLE" | "LOADING" | "READY" | "FAILED";
     example: boolean;
-    week: string | null;
-    answers: number;
-    lastTrainAnswers: number;
+    finding: Finding | null;
   };
   baseline: string | null;
   choices: Choice[];

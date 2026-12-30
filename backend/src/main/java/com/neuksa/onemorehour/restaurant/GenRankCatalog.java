@@ -34,6 +34,8 @@ class GenRankCatalog {
 
 	private static final Pattern LAST_TRAIN = Pattern.compile("막차|귀가|지하철이? ?끊|대중교통이? ?끊");
 
+	private static final Pattern HOURS = Pattern.compile("영업 ?시간");
+
 	private static final int QUOTE_LENGTH = 110;
 
 	/** 식당 하나가 답변들에 나온 기록. */
@@ -68,34 +70,52 @@ class GenRankCatalog {
 	Catalog load() {
 		JsonNode regions = client.regions().path("regions");
 		List<Restaurant> found = new ArrayList<>();
-		int answers = 0;
-		int lastTrain = 0;
-		String week = null;
+		List<JsonNode> all = new ArrayList<>();
 		for (Area area : Area.values()) {
 			List<JsonNode> results = results(area, regions);
-			List<JsonNode> responses = results.stream()
-				.flatMap(r -> stream(r.path("responses")))
-				.filter(r -> !r.path("response_text").asString("").isBlank())
-				.toList();
-			answers += responses.size();
-			lastTrain += (int) responses.stream()
-				.filter(r -> LAST_TRAIN.matcher(r.path("response_text").asString("")).find())
-				.count();
-			for (JsonNode result : results) {
-				String measured = result.path("week_start").asString("");
-				if (!measured.isEmpty() && (week == null || measured.compareTo(week) > 0)) {
-					week = measured;
-				}
-			}
-			List<Restaurant> restaurants = pick(area, results, responses.size());
-			log.info("{}: 질문 {}개, 답변 {}개, 위치를 찾은 식당 {}곳", area.label(), results.size(), responses.size(),
+			int answers = answers(results).size();
+			List<Restaurant> restaurants = pick(area, results, answers);
+			log.info("{}: 질문 {}개, 답변 {}개, 위치를 찾은 식당 {}곳", area.label(), results.size(), answers,
 					restaurants.size());
 			found.addAll(restaurants);
+			all.addAll(results);
 		}
 		if (found.isEmpty()) {
 			throw new IllegalStateException("GenRank 응답은 받았지만 위치까지 찾은 식당이 없습니다.");
 		}
-		return new Catalog(false, week, answers, lastTrain, List.copyOf(found));
+		return new Catalog(false, finding(all), List.copyOf(found));
+	}
+
+	/** 가장 최근 주의 답변만 센다. 질문마다 측정 주가 다를 수 있다. */
+	private static Finding finding(List<JsonNode> results) {
+		String week = results.stream().map(GenRankCatalog::week).max(Comparator.naturalOrder()).orElse("");
+		List<JsonNode> latest = results.stream().filter(r -> week(r).equals(week)).toList();
+		List<String> answers = answers(latest);
+		List<Finding.Question> questions = latest.stream()
+			.map(r -> r.path("question"))
+			.map(q -> new Finding.Question(q.path("text").asString(""), questionUrl(q)))
+			.toList();
+		return new Finding(week, answers.size(), count(answers, LAST_TRAIN), count(answers, HOURS), questions);
+	}
+
+	private static String week(JsonNode result) {
+		return result.path("week_start").asString("");
+	}
+
+	private static List<String> answers(List<JsonNode> results) {
+		return results.stream()
+			.flatMap(r -> stream(r.path("responses")))
+			.map(r -> r.path("response_text").asString(""))
+			.filter(text -> !text.isBlank())
+			.toList();
+	}
+
+	private static int count(List<String> answers, Pattern pattern) {
+		return (int) answers.stream().filter(text -> pattern.matcher(text).find()).count();
+	}
+
+	private static String questionUrl(JsonNode question) {
+		return "https://www.genrank.com/ko-kr/q/" + question.path("slug").asString("");
 	}
 
 	private List<JsonNode> results(Area area, JsonNode regions) {
@@ -167,10 +187,9 @@ class GenRankCatalog {
 			if (!places.add(shop.get().name() + shop.get().address())) {
 				continue;
 			}
-			String slug = tally.question.path("slug").asString("");
 			restaurants.add(new Restaurant(entry.getKey(), area, tally.name, restaurants.size() + 1, tally.answers,
 					answers, tally.quote, tally.model, tally.question.path("text").asString(null),
-					"https://www.genrank.com/ko-kr/q/" + slug, shop.get().address(), shop.get().lat(),
+					questionUrl(tally.question), shop.get().address(), shop.get().lat(),
 					shop.get().lon()));
 		}
 		if (!missing.isEmpty()) {

@@ -1,0 +1,22 @@
+# 비밀 값
+.env
+.env.*
+!.env.example
+
+# GenRank 원본 응답 (공개 저장소에 올리지 않음)
+backend/raw/
+
+# Java, Gradle
+.gradle/
+build/
+bin/
+.idea/
+*.iml
+
+# Node
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+.DS_Store

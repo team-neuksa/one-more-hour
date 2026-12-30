@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: one-more-hour
+  config:
+    import: "optional:file:.env[.properties]"
+  http:
+    clients:
+      connect-timeout: 5s
+      read-timeout: 20s
+
+server:
+  port: ${PORT:8080}
+
+genrank:
+  base-url: https://www.genrank.com/api/v2
+  api-key: ${GENRANK_API_KEY:}

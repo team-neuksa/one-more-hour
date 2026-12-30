@@ -135,7 +135,7 @@ export function ChairApp({ sample, savedFinding }: { sample: Plan; savedFinding:
       <header className="hero">
         <div className="in">
           <p className="brand">막차 의자</p>
-          <h1>어느 식당에 가야 {countWord(view.friends.length)}이 제일 오래 놀까?</h1>
+          <h1>어느 식당에 가야 우리가 제일 오래 놀까?</h1>
           <p className="finding">{findingLine(finding)}. {rare && "그래서 "}막차 시간으로 비교합니다.</p>
           <a className="jump" href="#members" onClick={(e) => {
             e.preventDefault();

@@ -14,3 +14,7 @@ server:
 genrank:
   base-url: https://www.genrank.com/api/v2
   api-key: ${GENRANK_API_KEY:}
+  gap: 6500ms
+  cache-dir: raw
+  cache-for: 3d
+  questions-per-area: 6

@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
+import { Gothic_A1 } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const body = Gothic_A1({ weight: ["500", "700", "900"], preload: false, variable: "--body" });
+const led = localFont({ src: "./led.woff2", variable: "--led-font" });
 
 export const metadata: Metadata = {
   title: { default: "막차 의자: 어느 식당에 가야 넷이 제일 오래 놀까?", template: "%s | 막차 의자" },
@@ -8,10 +13,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko">
+    <html lang="ko" className={`${body.variable} ${led.variable}`}>
       <body>
-        <main>{children}</main>
-        <footer>출처: GenRank.com</footer>
+        {children}
+        <footer className="in">
+          데이터 출처 <a href="https://www.genrank.com/ko-kr">GenRank.com</a>, 서울교통공사, 소상공인시장진흥공단
+        </footer>
       </body>
     </html>
   );

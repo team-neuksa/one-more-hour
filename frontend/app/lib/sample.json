@@ -1,0 +1,831 @@
+{
+ "day": "DAY",
+ "dayLabel": "평일",
+ "buffer": 10,
+ "destinations": [
+  "인천",
+  "수원",
+  "의정부",
+  "잠실"
+ ],
+ "source": {
+  "state": "EXAMPLE",
+  "example": true,
+  "week": null,
+  "answers": 0,
+  "lastTrainAnswers": 0
+ },
+ "baseline": "example-gangnam-1",
+ "choices": [
+  {
+   "restaurant": {
+    "id": "example-hongdae-4",
+    "area": "HONGDAE",
+    "name": "예시 이자카야",
+    "aiRank": 4,
+    "mentions": 0,
+    "answers": 0,
+    "quote": null,
+    "model": null,
+    "question": null,
+    "questionUrl": null,
+    "address": null,
+    "lat": 37.5575,
+    "lon": 126.9245
+   },
+   "areaLabel": "홍대",
+   "together": 1385,
+   "extra": 16,
+   "members": [
+    {
+     "way": "TRAIN",
+     "leave": 1403,
+     "train": 1416,
+     "station": "홍대입구",
+     "line": "2",
+     "walk": 3
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1387,
+     "train": 1400,
+     "station": "홍대입구",
+     "line": "2",
+     "walk": 3
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1385,
+     "train": 1398,
+     "station": "홍대입구",
+     "line": "2",
+     "walk": 3
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1432,
+     "train": 1445,
+     "station": "홍대입구",
+     "line": "2",
+     "walk": 3
+    }
+   ]
+  },
+  {
+   "restaurant": {
+    "id": "example-hongdae-2",
+    "area": "HONGDAE",
+    "name": "예시 국밥집",
+    "aiRank": 2,
+    "mentions": 0,
+    "answers": 0,
+    "quote": null,
+    "model": null,
+    "question": null,
+    "questionUrl": null,
+    "address": null,
+    "lat": 37.5561,
+    "lon": 126.9262
+   },
+   "areaLabel": "홍대",
+   "together": 1383,
+   "extra": 14,
+   "members": [
+    {
+     "way": "TRAIN",
+     "leave": 1401,
+     "train": 1416,
+     "station": "홍대입구",
+     "line": "2",
+     "walk": 5
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1385,
+     "train": 1400,
+     "station": "홍대입구",
+     "line": "2",
+     "walk": 5
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1383,
+     "train": 1398,
+     "station": "홍대입구",
+     "line": "2",
+     "walk": 5
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1430,
+     "train": 1445,
+     "station": "홍대입구",
+     "line": "2",
+     "walk": 5
+    }
+   ]
+  },
+  {
+   "restaurant": {
+    "id": "example-hongdae-3",
+    "area": "HONGDAE",
+    "name": "예시 횟집",
+    "aiRank": 3,
+    "mentions": 0,
+    "answers": 0,
+    "quote": null,
+    "model": null,
+    "question": null,
+    "questionUrl": null,
+    "address": null,
+    "lat": 37.5489,
+    "lon": 126.9201
+   },
+   "areaLabel": "홍대",
+   "together": 1382,
+   "extra": 13,
+   "members": [
+    {
+     "way": "TRAIN",
+     "leave": 1398,
+     "train": 1418,
+     "station": "합정",
+     "line": "2",
+     "walk": 10
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1382,
+     "train": 1402,
+     "station": "합정",
+     "line": "2",
+     "walk": 10
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1383,
+     "train": 1399,
+     "station": "상수",
+     "line": "6",
+     "walk": 6
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1422,
+     "train": 1442,
+     "station": "합정",
+     "line": "2",
+     "walk": 10
+    }
+   ]
+  },
+  {
+   "restaurant": {
+    "id": "example-hongdae-1",
+    "area": "HONGDAE",
+    "name": "예시 고깃집",
+    "aiRank": 1,
+    "mentions": 0,
+    "answers": 0,
+    "quote": null,
+    "model": null,
+    "question": null,
+    "questionUrl": null,
+    "address": null,
+    "lat": 37.552,
+    "lon": 126.9218
+   },
+   "areaLabel": "홍대",
+   "together": 1379,
+   "extra": 10,
+   "members": [
+    {
+     "way": "TRAIN",
+     "leave": 1395,
+     "train": 1416,
+     "station": "홍대입구",
+     "line": "2",
+     "walk": 11
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1379,
+     "train": 1400,
+     "station": "홍대입구",
+     "line": "2",
+     "walk": 11
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1379,
+     "train": 1399,
+     "station": "상수",
+     "line": "6",
+     "walk": 10
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1424,
+     "train": 1445,
+     "station": "홍대입구",
+     "line": "2",
+     "walk": 11
+    }
+   ]
+  },
+  {
+   "restaurant": {
+    "id": "example-hongdae-5",
+    "area": "HONGDAE",
+    "name": "예시 치킨집",
+    "aiRank": 5,
+    "mentions": 0,
+    "answers": 0,
+    "quote": null,
+    "model": null,
+    "question": null,
+    "questionUrl": null,
+    "address": null,
+    "lat": 37.5532,
+    "lon": 126.919
+   },
+   "areaLabel": "홍대",
+   "together": 1377,
+   "extra": 8,
+   "members": [
+    {
+     "way": "TRAIN",
+     "leave": 1397,
+     "train": 1418,
+     "station": "합정",
+     "line": "2",
+     "walk": 11
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1381,
+     "train": 1402,
+     "station": "합정",
+     "line": "2",
+     "walk": 11
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1377,
+     "train": 1398,
+     "station": "합정",
+     "line": "6",
+     "walk": 11
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1423,
+     "train": 1445,
+     "station": "홍대입구",
+     "line": "2",
+     "walk": 12
+    }
+   ]
+  },
+  {
+   "restaurant": {
+    "id": "example-gangnam-5",
+    "area": "GANGNAM",
+    "name": "예시 치킨집",
+    "aiRank": 5,
+    "mentions": 0,
+    "answers": 0,
+    "quote": null,
+    "model": null,
+    "question": null,
+    "questionUrl": null,
+    "address": null,
+    "lat": 37.4983,
+    "lon": 127.0262
+   },
+   "areaLabel": "강남",
+   "together": 1376,
+   "extra": 7,
+   "members": [
+    {
+     "way": "TRAIN",
+     "leave": 1383,
+     "train": 1396,
+     "station": "강남",
+     "line": "2",
+     "walk": 3
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1376,
+     "train": 1389,
+     "station": "강남",
+     "line": "2",
+     "walk": 3
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1382,
+     "train": 1395,
+     "station": "강남",
+     "line": "2",
+     "walk": 3
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1465,
+     "train": 1478,
+     "station": "강남",
+     "line": "2",
+     "walk": 3
+    }
+   ]
+  },
+  {
+   "restaurant": {
+    "id": "example-gangnam-2",
+    "area": "GANGNAM",
+    "name": "예시 국밥집",
+    "aiRank": 2,
+    "mentions": 0,
+    "answers": 0,
+    "quote": null,
+    "model": null,
+    "question": null,
+    "questionUrl": null,
+    "address": null,
+    "lat": 37.499,
+    "lon": 127.029
+   },
+   "areaLabel": "강남",
+   "together": 1375,
+   "extra": 6,
+   "members": [
+    {
+     "way": "TRAIN",
+     "leave": 1382,
+     "train": 1396,
+     "station": "강남",
+     "line": "2",
+     "walk": 4
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1375,
+     "train": 1389,
+     "station": "강남",
+     "line": "2",
+     "walk": 4
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1381,
+     "train": 1395,
+     "station": "강남",
+     "line": "2",
+     "walk": 4
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1464,
+     "train": 1478,
+     "station": "강남",
+     "line": "2",
+     "walk": 4
+    }
+   ]
+  },
+  {
+   "restaurant": {
+    "id": "example-gangnam-4",
+    "area": "GANGNAM",
+    "name": "예시 이자카야",
+    "aiRank": 4,
+    "mentions": 0,
+    "answers": 0,
+    "quote": null,
+    "model": null,
+    "question": null,
+    "questionUrl": null,
+    "address": null,
+    "lat": 37.4962,
+    "lon": 127.0301
+   },
+   "areaLabel": "강남",
+   "together": 1373,
+   "extra": 4,
+   "members": [
+    {
+     "way": "TRAIN",
+     "leave": 1380,
+     "train": 1396,
+     "station": "강남",
+     "line": "2",
+     "walk": 6
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1373,
+     "train": 1389,
+     "station": "강남",
+     "line": "2",
+     "walk": 6
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1379,
+     "train": 1395,
+     "station": "강남",
+     "line": "2",
+     "walk": 6
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1462,
+     "train": 1478,
+     "station": "강남",
+     "line": "2",
+     "walk": 6
+    }
+   ]
+  },
+  {
+   "restaurant": {
+    "id": "example-gangnam-1",
+    "area": "GANGNAM",
+    "name": "예시 고깃집",
+    "aiRank": 1,
+    "mentions": 0,
+    "answers": 0,
+    "quote": null,
+    "model": null,
+    "question": null,
+    "questionUrl": null,
+    "address": null,
+    "lat": 37.5012,
+    "lon": 127.0312
+   },
+   "areaLabel": "강남",
+   "together": 1369,
+   "extra": 0,
+   "members": [
+    {
+     "way": "TRAIN",
+     "leave": 1376,
+     "train": 1396,
+     "station": "강남",
+     "line": "2",
+     "walk": 10
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1369,
+     "train": 1389,
+     "station": "강남",
+     "line": "2",
+     "walk": 10
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1376,
+     "train": 1396,
+     "station": "역삼",
+     "line": "2",
+     "walk": 10
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1459,
+     "train": 1479,
+     "station": "역삼",
+     "line": "2",
+     "walk": 10
+    }
+   ]
+  },
+  {
+   "restaurant": {
+    "id": "example-gangnam-3",
+    "area": "GANGNAM",
+    "name": "예시 횟집",
+    "aiRank": 3,
+    "mentions": 0,
+    "answers": 0,
+    "quote": null,
+    "model": null,
+    "question": null,
+    "questionUrl": null,
+    "address": null,
+    "lat": 37.5041,
+    "lon": 127.0252
+   },
+   "areaLabel": "강남",
+   "together": 1367,
+   "extra": -2,
+   "members": [
+    {
+     "way": "TRAIN",
+     "leave": 1375,
+     "train": 1402,
+     "station": "논현",
+     "line": "7",
+     "walk": 17
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1367,
+     "train": 1394,
+     "station": "논현",
+     "line": "7",
+     "walk": 17
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1384,
+     "train": 1411,
+     "station": "논현",
+     "line": "7",
+     "walk": 17
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1454,
+     "train": 1478,
+     "station": "강남",
+     "line": "2",
+     "walk": 14
+    }
+   ]
+  },
+  {
+   "restaurant": {
+    "id": "example-seongsu-5",
+    "area": "SEONGSU",
+    "name": "예시 치킨집",
+    "aiRank": 5,
+    "mentions": 0,
+    "answers": 0,
+    "quote": null,
+    "model": null,
+    "question": null,
+    "questionUrl": null,
+    "address": null,
+    "lat": 37.5448,
+    "lon": 127.0572
+   },
+   "areaLabel": "성수",
+   "together": 1361,
+   "extra": -8,
+   "members": [
+    {
+     "way": "TRAIN",
+     "leave": 1375,
+     "train": 1388,
+     "station": "성수",
+     "line": "2",
+     "walk": 3
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1361,
+     "train": 1374,
+     "station": "성수",
+     "line": "2",
+     "walk": 3
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1398,
+     "train": 1411,
+     "station": "성수",
+     "line": "2",
+     "walk": 3
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1471,
+     "train": 1484,
+     "station": "성수",
+     "line": "2",
+     "walk": 3
+    }
+   ]
+  },
+  {
+   "restaurant": {
+    "id": "example-seongsu-2",
+    "area": "SEONGSU",
+    "name": "예시 국밥집",
+    "aiRank": 2,
+    "mentions": 0,
+    "answers": 0,
+    "quote": null,
+    "model": null,
+    "question": null,
+    "questionUrl": null,
+    "address": null,
+    "lat": 37.5437,
+    "lon": 127.0581
+   },
+   "areaLabel": "성수",
+   "together": 1359,
+   "extra": -10,
+   "members": [
+    {
+     "way": "TRAIN",
+     "leave": 1373,
+     "train": 1388,
+     "station": "성수",
+     "line": "2",
+     "walk": 5
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1359,
+     "train": 1374,
+     "station": "성수",
+     "line": "2",
+     "walk": 5
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1396,
+     "train": 1411,
+     "station": "성수",
+     "line": "2",
+     "walk": 5
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1469,
+     "train": 1484,
+     "station": "성수",
+     "line": "2",
+     "walk": 5
+    }
+   ]
+  },
+  {
+   "restaurant": {
+    "id": "example-seongsu-4",
+    "area": "SEONGSU",
+    "name": "예시 이자카야",
+    "aiRank": 4,
+    "mentions": 0,
+    "answers": 0,
+    "quote": null,
+    "model": null,
+    "question": null,
+    "questionUrl": null,
+    "address": null,
+    "lat": 37.5461,
+    "lon": 127.0542
+   },
+   "areaLabel": "성수",
+   "together": 1359,
+   "extra": -10,
+   "members": [
+    {
+     "way": "TRAIN",
+     "leave": 1373,
+     "train": 1388,
+     "station": "성수",
+     "line": "2",
+     "walk": 5
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1359,
+     "train": 1374,
+     "station": "성수",
+     "line": "2",
+     "walk": 5
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1396,
+     "train": 1411,
+     "station": "성수",
+     "line": "2",
+     "walk": 5
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1469,
+     "train": 1484,
+     "station": "성수",
+     "line": "2",
+     "walk": 5
+    }
+   ]
+  },
+  {
+   "restaurant": {
+    "id": "example-seongsu-1",
+    "area": "SEONGSU",
+    "name": "예시 고깃집",
+    "aiRank": 1,
+    "mentions": 0,
+    "answers": 0,
+    "quote": null,
+    "model": null,
+    "question": null,
+    "questionUrl": null,
+    "address": null,
+    "lat": 37.5405,
+    "lon": 127.0561
+   },
+   "areaLabel": "성수",
+   "together": 1355,
+   "extra": -14,
+   "members": [
+    {
+     "way": "TRAIN",
+     "leave": 1369,
+     "train": 1388,
+     "station": "성수",
+     "line": "2",
+     "walk": 9
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1355,
+     "train": 1374,
+     "station": "성수",
+     "line": "2",
+     "walk": 9
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1392,
+     "train": 1411,
+     "station": "성수",
+     "line": "2",
+     "walk": 9
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1465,
+     "train": 1484,
+     "station": "성수",
+     "line": "2",
+     "walk": 9
+    }
+   ]
+  },
+  {
+   "restaurant": {
+    "id": "example-seongsu-3",
+    "area": "SEONGSU",
+    "name": "예시 횟집",
+    "aiRank": 3,
+    "mentions": 0,
+    "answers": 0,
+    "quote": null,
+    "model": null,
+    "question": null,
+    "questionUrl": null,
+    "address": null,
+    "lat": 37.5421,
+    "lon": 127.052
+   },
+   "areaLabel": "성수",
+   "together": 1355,
+   "extra": -14,
+   "members": [
+    {
+     "way": "TRAIN",
+     "leave": 1369,
+     "train": 1388,
+     "station": "성수",
+     "line": "2",
+     "walk": 9
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1355,
+     "train": 1374,
+     "station": "성수",
+     "line": "2",
+     "walk": 9
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1392,
+     "train": 1411,
+     "station": "성수",
+     "line": "2",
+     "walk": 9
+    },
+    {
+     "way": "TRAIN",
+     "leave": 1465,
+     "train": 1484,
+     "station": "성수",
+     "line": "2",
+     "walk": 9
+    }
+   ]
+  }
+ ]
+}
